@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.deps/
+test-export.xlsx
+api-export.xlsx
+*.log
+.DS_Store
+
+# --- 生成物与本地状态 ---
+.codebuddy/
+.~lock.*
+*.xlsx
+*.xlsx#
+rust-version/target/
+rust-version/build/

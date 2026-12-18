@@ -1,0 +1,5 @@
+{
+  "name": "格式错误的配置"
+  "zones": [{ "name": "东", "venues": ["东1号场"] }],
+  "groups": [],
+  "dates": []

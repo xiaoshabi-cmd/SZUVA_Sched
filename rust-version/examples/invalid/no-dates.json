@@ -1,0 +1,14 @@
+{
+  "name": "缺少比赛日期",
+  "zones": [{ "name": "东", "venues": ["东1号场"] }],
+  "groups": [
+    {
+      "name": "A组",
+      "teams": [
+        { "name": "甲", "zone": "东" },
+        { "name": "乙", "zone": "东" }
+      ]
+    }
+  ],
+  "dates": []
+}

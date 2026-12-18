@@ -1,0 +1,8 @@
+# 格式：文件名|期望出现在报错里的关键字
+no-dates.json|还没有比赛日期
+duplicate-team.json|队伍名称重复
+unknown-zone.json|赛区「南」不存在
+reversed-session.json|结束时间不晚于开始时间
+too-many-matches.json|每队每天最多一场
+zone-without-venue.json|却没有可用的场地
+bad-json.json|格式有误

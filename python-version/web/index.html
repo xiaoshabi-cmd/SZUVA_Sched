@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15283d">
+  <title>赛事抽签与赛程编排器</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="app">
+    <section id="welcome" class="welcome-screen">
+      <div class="welcome-orbit orbit-one"></div>
+      <div class="welcome-orbit orbit-two"></div>
+      <div class="welcome-copy">
+        <div class="brand-mark large" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M9 10h30v8H9zM13 18h22v20H13zM18 23h12v4H18zM18 30h8v4h-8z"/></svg>
+        </div>
+        <p class="eyebrow">TOURNAMENT CONTROL ROOM</p>
+        <h1>赛事抽签与<br><span>赛程编排器</span></h1>
+        <p class="welcome-lead">把复杂的分组、赛程搜索、义务裁判均衡和 Excel 导出，整理成一条清晰的工作流。</p>
+        <div class="welcome-points">
+          <span><b>01</b> 分区与时段</span>
+          <span><b>02</b> 种子均衡抽签</span>
+          <span><b>03</b> 50 套方案评分</span>
+          <span><b>04</b> 裁判负荷均衡</span>
+        </div>
+      </div>
+      <div class="welcome-card">
+        <div class="welcome-card-head">
+          <span class="card-kicker">创建新项目</span>
+          <span class="status-dot">本地保存</span>
+        </div>
+        <form id="create-project-form">
+          <label class="field-label" for="project-name">项目名称</label>
+          <input id="project-name" class="input input-large" maxlength="40" placeholder="例如：2026 秋季羽毛球联赛" autocomplete="off" required>
+          <button class="btn btn-primary btn-block" type="submit">
+            <span>创建项目</span>
+            <svg viewBox="0 0 20 20"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
+          </button>
+        </form>
+        <div class="welcome-divider"><span>或</span></div>
+        <button class="btn btn-ghost btn-block" id="load-demo-button">载入示例项目</button>
+        <button class="btn btn-ghost btn-block" id="welcome-load-project-button" style="margin-top:10px">载入项目文件</button>
+        <p class="fine-print">项目会自动保存在当前浏览器中，也可以保存为项目文件用于备份或迁移。不需要联网，也不会上传到服务器。</p>
+      </div>
+    </section>
+
+    <div id="workspace" class="workspace hidden">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-mark">
+              <svg viewBox="0 0 48 48"><path d="M9 10h30v8H9zM13 18h22v20H13zM18 23h12v4H18zM18 30h8v4h-8z"/></svg>
+            </div>
+            <div>
+              <strong>赛事控制台</strong>
+              <small>Tournament Studio</small>
+            </div>
+          </div>
+          <div class="project-mini">
+            <span>当前项目</span>
+            <b id="sidebar-project-name">未命名项目</b>
+          </div>
+        </div>
+        <nav class="side-nav" id="side-nav" aria-label="项目步骤"></nav>
+        <div class="sidebar-bottom">
+          <div class="step-meter"><span id="step-meter-fill"></span></div>
+          <p><span id="step-meter-label">0 / 5</span> 工作流进度</p>
+          <button class="btn btn-sidebar" id="new-project-button">
+            <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+            新建项目
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="topbar-kicker" id="topbar-kicker">项目设置</p>
+            <h2 id="topbar-title">基础设置</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-sm btn-ghost" id="save-project-file-button" title="保存为项目文件，可用于备份或迁移">
+              <svg viewBox="0 0 20 20"><path d="M4 3h9l3 3v11H4zM7 3v5h6V3M7 13h6"/></svg>
+              保存项目
+            </button>
+            <button class="btn btn-sm btn-ghost" id="load-project-file-button" title="从项目文件载入">
+              <svg viewBox="0 0 20 20"><path d="M10 14V4M6 8l4-4 4 4M4 16h12"/></svg>
+              载入项目
+            </button>
+            <span class="save-badge" id="save-badge"><i></i> 已自动保存</span>
+            <button class="icon-button" id="rename-project-button" title="重命名项目" aria-label="重命名项目">
+              <svg viewBox="0 0 20 20"><path d="M4 14.8V17h2.2L16 7.2 12.8 4 3 13.8zM11.8 5l3.2 3.2"/></svg>
+            </button>
+          </div>
+        </header>
+        <div id="content" class="content"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <input id="project-file-input" type="file" accept=".json,application/json" hidden>
+  <div id="toast-root" class="toast-root"></div>
+  <div id="loading-root" class="loading-root hidden" aria-live="polite">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <strong id="loading-title">正在计算方案</strong>
+      <p id="loading-text">请稍候，编排器正在搜索可行赛程…</p>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

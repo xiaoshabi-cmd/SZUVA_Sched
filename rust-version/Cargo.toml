@@ -1,0 +1,26 @@
+[package]
+name = "sched"
+version = "0.1.0"
+edition = "2021"
+description = "小组循环赛赛程编排小工具：输入已定分组，输出 Excel 赛程表"
+license = "MIT"
+
+[lib]
+name = "sched"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sched"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rust_xlsxwriter = "0.102"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,19 @@
+{
+  "name": "赛区没有场地",
+  "zones": [
+    { "name": "东", "venues": ["东1号场"] },
+    { "name": "西", "venues": [] }
+  ],
+  "groups": [
+    {
+      "name": "A组",
+      "teams": [
+        { "name": "东甲", "zone": "东" },
+        { "name": "西乙", "zone": "西" }
+      ]
+    }
+  ],
+  "dates": [
+    { "date": "2026-03-06", "sessions": [{ "name": "第一场", "start": "19:00", "end": "20:30" }] }
+  ]
+}
